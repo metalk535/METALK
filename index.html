@@ -1,20 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- =====================================================================
-       1. METADATOS Y FUENTES
-       ===================================================================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="catalog-status" id="metaCatalogStatus" content="Mostrando Todas las herramientas (orden aleatorio) - 9 productos" />
-  <title>ME-TAL - Tu tienda de recambio y herramientas de confianza</title>
+  <meta name="catalog-status" id="metaCatalogStatus" content="Mostrando Todas las herramientas (orden aleatorio) - 8 productos" />
+  <title>TORNER - Tu tienda de recambio y herramientas de confianza</title>
   <link href="https://fonts.googleapis.com/css2?family=Tekton:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- =====================================================================
-       2. ESTILOS (CSS)
-       ===================================================================== -->
   <style>
-    /* --- Variables de marca y tema --- */
     :root {
       --primary: #212221;
       --primary-hover: #2c2e2c;
@@ -34,7 +26,6 @@
       --whatsapp-hover: #20ba5a;
     }
 
-    /* --- Reset y base --- */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -52,7 +43,6 @@
       padding-bottom: 4.5rem;
     }
 
-    /* --- Encabezado y navegación --- */
     header {
       background: linear-gradient(180deg, #292a29 0%, var(--primary) 100%);
       color: #ffffff;
@@ -273,7 +263,6 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
-    /* --- Contenedor y filtros de marca --- */
     .container {
       max-width: 1200px;
       margin: 1.5rem auto;
@@ -344,7 +333,6 @@
       border-color: var(--accent);
     }
 
-    /* --- Grilla y tarjetas de producto --- */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -441,7 +429,6 @@
       align-self: flex-start;
     }
 
-    /* --- Botones y controles de cantidad --- */
     .btn-actions {
       display: flex;
       gap: 0.55rem;
@@ -545,7 +532,6 @@
       background-color: var(--whatsapp-hover);
     }
 
-    /* --- Secciones informativas (Quiénes Somos y Modalidad) --- */
     .info-section {
       display: none;
       background: var(--card-bg);
@@ -599,11 +585,6 @@
       margin-bottom: 1.35rem;
     }
 
-    .info-cards.two-cols {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-bottom: 0;
-    }
-
     .info-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -624,20 +605,100 @@
       color: var(--gray);
     }
 
-    .info-note-muted {
-      display: block;
-      margin-top: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--gray);
-    }
-
     .info-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    /* --- Notificación flotante (Toast) --- */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 0.38rem 0.85rem;
+        font-size: 0.68rem;
+      }
+      .header-main {
+        padding: 0.75rem 0.85rem;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand cart"
+          "search search";
+        gap: 0.65rem;
+      }
+      .brand-box {
+        grid-area: brand;
+        min-width: 0;
+      }
+      .brand-title {
+        font-size: 1.75rem;
+        letter-spacing: 1.5px;
+      }
+      .cart-btn-header {
+        grid-area: cart;
+        padding: 0.48rem 0.68rem;
+        font-size: 0.82rem;
+        border-radius: 9px;
+        gap: 0.3rem;
+      }
+      .cart-svg-black {
+        width: 17px;
+        height: 17px;
+      }
+      .header-search {
+        grid-area: search;
+      }
+      .header-search input {
+        padding: 0.56rem 0.75rem;
+        font-size: 0.85rem;
+      }
+      .header-search-btn {
+        padding: 0.56rem 0.8rem;
+        font-size: 0.8rem;
+      }
+      .header-nav-inner {
+        padding: 0 0.85rem;
+      }
+      .nav-link {
+        padding: 0.58rem 0.7rem;
+        font-size: 0.72rem;
+      }
+      .container { padding: 0 0.75rem; margin: 1.1rem auto; }
+      .brand-circle-btn { width: 55px; height: 55px; }
+      .brand-circle-btn span { font-size: 0.58rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .card-gallery { height: 135px; }
+      .card-body { padding: 0.85rem; }
+      .card-title { font-size: 0.95rem; }
+      .card-desc {
+        font-size: 0.75rem;
+        margin-bottom: 0.55rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .price { font-size: 1.05rem; padding: 0.15rem 0.45rem; }
+      .btn-actions { flex-direction: column; gap: 0.4rem; }
+      .qty-selector { width: 100%; justify-content: space-between; }
+      .qty-btn { padding: 0.4rem 0.75rem; }
+      .btn { width: 100%; padding: 0.55rem; font-size: 0.78rem; }
+      .btn-cart {
+        background: var(--accent);
+        color: #ffffff;
+        border-bottom-color: var(--primary);
+      }
+      .btn-cart-icon {
+        width: 16px;
+        height: 16px;
+        color: #ffffff;
+      }
+      .info-section {
+        padding: 1.15rem;
+      }
+      .info-section h2 {
+        font-size: 1.25rem;
+      }
+    }
+
     .toast-notification {
       position: fixed;
       bottom: 24px;
@@ -660,18 +721,11 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .toast-notification.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast-notification.show { opacity: 1; transform: translateY(0); }
 
-    /* --- Modales (Detalle y Carrito) --- */
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(24, 25, 24, 0.68);
       display: none;
       justify-content: center;
@@ -680,9 +734,7 @@
       padding: 1rem;
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
 
     .modal {
       background: var(--card-bg);
@@ -711,10 +763,7 @@
       gap: 0.75rem;
     }
 
-    .modal-header h2 {
-      font-size: 1.15rem;
-      color: var(--primary);
-    }
+    .modal-header h2 { font-size: 1.15rem; color: var(--primary); }
 
     .close-modal {
       background: #f1f3f5;
@@ -838,6 +887,18 @@
       margin-bottom: 1rem;
     }
 
+    @media (max-width: 768px) {
+      .detail-stage {
+        height: 215px;
+      }
+      .detail-thumbs {
+        gap: 0.35rem;
+      }
+      .detail-thumb-btn {
+        height: 52px;
+      }
+    }
+
     .cart-items {
       overflow-y: auto;
       flex-grow: 1;
@@ -855,12 +916,7 @@
       font-size: 0.9rem;
     }
 
-    .cart-item-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
+    .cart-item-info { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
 
     .cart-item-thumb {
       width: 44px;
@@ -959,155 +1015,14 @@
       color: var(--primary);
     }
 
-    .empty-cart {
-      text-align: center;
-      color: var(--gray);
-      padding: 1.8rem 0;
-    }
-
-    /* --- Adaptación móvil (≤ 768px) --- */
-    @media (max-width: 768px) {
-      .topbar-inner {
-        padding: 0.38rem 0.85rem;
-        font-size: 0.68rem;
-      }
-      .header-main {
-        padding: 0.75rem 0.85rem;
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "brand cart"
-          "search search";
-        gap: 0.65rem;
-      }
-      .brand-box {
-        grid-area: brand;
-        min-width: 0;
-      }
-      .brand-title {
-        font-size: 1.75rem;
-        letter-spacing: 1.5px;
-      }
-      .cart-btn-header {
-        grid-area: cart;
-        padding: 0.48rem 0.68rem;
-        font-size: 0.82rem;
-        border-radius: 9px;
-        gap: 0.3rem;
-      }
-      .cart-svg-black {
-        width: 17px;
-        height: 17px;
-      }
-      .header-search {
-        grid-area: search;
-      }
-      .header-search input {
-        padding: 0.56rem 0.75rem;
-        font-size: 0.85rem;
-      }
-      .header-search-btn {
-        padding: 0.56rem 0.8rem;
-        font-size: 0.8rem;
-      }
-      .header-nav-inner {
-        padding: 0 0.85rem;
-      }
-      .nav-link {
-        padding: 0.58rem 0.7rem;
-        font-size: 0.72rem;
-      }
-      .container {
-        padding: 0 0.75rem;
-        margin: 1.1rem auto;
-      }
-      .brand-circle-btn {
-        width: 55px;
-        height: 55px;
-      }
-      .brand-circle-btn span {
-        font-size: 0.58rem;
-      }
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-      }
-      .card-gallery {
-        height: 135px;
-      }
-      .card-body {
-        padding: 0.85rem;
-      }
-      .card-title {
-        font-size: 0.95rem;
-      }
-      .card-desc {
-        font-size: 0.75rem;
-        margin-bottom: 0.55rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .price {
-        font-size: 1.05rem;
-        padding: 0.15rem 0.45rem;
-      }
-      .btn-actions {
-        flex-direction: column;
-        gap: 0.4rem;
-      }
-      .qty-selector {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .qty-btn {
-        padding: 0.4rem 0.75rem;
-      }
-      .btn {
-        width: 100%;
-        padding: 0.55rem;
-        font-size: 0.78rem;
-      }
-      .btn-cart {
-        background: var(--accent);
-        color: #ffffff;
-        border-bottom-color: var(--primary);
-      }
-      .btn-cart-icon {
-        width: 16px;
-        height: 16px;
-        color: #ffffff;
-      }
-      .info-section {
-        padding: 1.15rem;
-      }
-      .info-section h2 {
-        font-size: 1.25rem;
-      }
-      .info-cards.two-cols {
-        grid-template-columns: 1fr;
-      }
-      .detail-stage {
-        height: 215px;
-      }
-      .detail-thumbs {
-        gap: 0.35rem;
-      }
-      .detail-thumb-btn {
-        height: 52px;
-      }
-    }
+    .empty-cart { text-align: center; color: var(--gray); padding: 1.8rem 0; }
   </style>
 </head>
-
 <body>
-  <!-- =====================================================================
-       3. ESTRUCTURA PRINCIPAL (HTML)
-       ===================================================================== -->
   <header>
     <div class="topbar">
       <div class="topbar-inner">
-        <span><strong class="topbar-badge">ME-TAL:</strong> tu tienda de recambio y herramientas de confianza</span>
+        <span><strong class="topbar-badge">TORNER:</strong> tu tienda de recambio y herramientas de confianza</span>
         <a href="https://wa.me/51951963856" target="_blank" rel="noopener" class="topbar-wa">WhatsApp: <strong>+51 951 963 856</strong></a>
       </div>
     </div>
@@ -1141,44 +1056,46 @@
   </header>
 
   <div class="container">
-    <!-- Vista: Quiénes Somos -->
     <section id="vistaQuienesSomos" class="info-section" aria-label="Quiénes somos">
       <span class="info-kicker">QUIÉNES SOMOS</span>
       <h2>Tu respaldo en herramientas y recambio</h2>
       <p class="info-lead">
-        En ME-TAL entendemos que tu tiempo es tu herramienta más valiosa. Sabemos lo que significa tener que parar el trabajo, cruzar la ciudad, gastar en traslados y perder horas valiosas que deberías dedicar a tus clientes o a tu descanso.
+        En Torner, entendemos que tu tiempo es tu herramienta más valiosa. Sabemos lo que significa tener que parar el trabajo, cruzar la ciudad, gastar en traslados y perder horas valiosas que deberías dedicar a tus clientes o a tu descanso.
       </p>
       <p class="info-lead">
         Por eso, somos más que una tienda de herramientas eléctricas y manuales de marcas reconocidas: somos aliados estratégicos de los técnicos, mecánicos e independientes que buscan soluciones prácticas y sin rodeos.
       </p>
       <p class="info-lead">
-        Además de hacer llegar tu pedido directo a tu taller, transformamos lo que ya cumplió su ciclo. Con nuestro sistema de recambio real, recibimos tus herramientas antiguas o metales en desuso como parte de pago para que te equipes con tecnología nueva. En ME-TAL, te damos el respaldo que necesitas para que nunca dejes de producir.
+        Además de hacer llegar tu pedido directo a tu taller, transformamos lo que ya cumplió su ciclo. Con nuestro sistema de recambio real, recibimos tus herramientas antiguas o metales en desuso como parte de pago para que te equipes con tecnología nueva. En Torner, te damos el respaldo que necesitas para que nunca dejes de producir.
       </p>
     </section>
 
-    <!-- Vista: Cómo funciona la modalidad -->
     <section id="vistaModalidad" class="info-section" aria-label="Cómo funciona la modalidad">
       <span class="info-kicker">CÓMO FUNCIONA LA MODALIDAD</span>
-      <h2>Compra directa o ME-TAL Renove</h2>
+      <h2>Compra directa o Plan Renove con metales en desuso</h2>
       <p class="info-lead">
-        Al cerrar tu pedido en el carrito puedes elegir entre pagar al contado con la opcion <strong>compra directa</strong> o entregar material metalico en desuso como parte de pago dentro de nuestra opcion <strong>ME-TAL renove.</strong>
+        Al cerrar tu pedido en el carrito puedes elegir entre pagar al contado o entregar material metálico en desuso como parte de pago dentro de nuestro <strong>Plan Renove</strong>.
       </p>
-      <div class="info-cards two-cols">
+      <div class="info-cards">
         <div class="info-box">
           <h3>1. Compra directa</h3>
-          <p>1. Eliges tus herramientas, revisas el total referencial y pagas por yape o plin y cordinamos tu entrega.</p>
+          <p>Eliges la herramienta, revisas el total referencial y coordinas el pago por Yape, Plin, transferencia o efectivo.</p>
         </div>
         <div class="info-box">
-          <h3>2. ME-TAL Renove</h3>
-          <p>
-              Intercambias tus fierros o metales en desuso, herramientas malogradas cachina/ pesada por <strong>herramientas nuevas</strong>, cordinando los detalles al cerrar tu pedido.
-            <span class="info-note-muted">(No recibimos: cartón, papel, plástico, madera, ni latas.)</span>
-          </p>
+          <h3>2. Qué sí entra en Plan Renove</h3>
+          <p>Aceptamos fierros en desuso, herramientas malogradas y chachina o chatarra pesada para abonar como parte de pago.</p>
         </div>
+        <div class="info-box">
+          <h3>3. Qué no se acepta</h3>
+          <p>No se recibe cartón, papel, plástico, madera ni desmonte de obra.</p>
+        </div>
+      </div>
+      <div class="info-actions">
+        <button type="button" class="btn btn-cart" onclick="abrirCarritoConPlanRenove()">ABRIR CARRITO EN PLAN RENOVE</button>
+        <button type="button" class="btn btn-cart" onclick="cambiarVista('catalogo')">IR AL CATÁLOGO</button>
       </div>
     </section>
 
-    <!-- Vista: Catálogo -->
     <div id="seccionCatalogo">
       <div class="brands-row" id="brandsRow">
         <button type="button" id="btnMarcaTodas" class="brand-circle-btn all-circle active" onclick="seleccionarMarca('Todas', this)"><span>Todas</span></button>
@@ -1192,10 +1109,8 @@
     </div>
   </div>
 
-  <!-- Aviso flotante -->
   <div id="toast" class="toast-notification">✅ <span id="toast-msg">Se guardó en el carrito</span></div>
 
-  <!-- Modal: Detalle de herramienta -->
   <div id="detailModal" class="modal-overlay" onclick="cerrarModalPorFondo(event, 'detailModal')">
     <div class="modal modal-detail">
       <div class="modal-header">
@@ -1224,11 +1139,10 @@
     </div>
   </div>
 
-  <!-- Modal: Carrito de compras -->
   <div id="cartModal" class="modal-overlay" onclick="cerrarModalPorFondo(event, 'cartModal')">
     <div class="modal">
       <div class="modal-header">
-        <h2>Tu Carrito ME-TAL</h2>
+        <h2>Tu Carrito TORNER</h2>
         <button type="button" class="close-modal" onclick="cerrarCarrito()">&times;</button>
       </div>
       <div id="cartItems" class="cart-items"></div>
@@ -1245,23 +1159,19 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       4. LÓGICA DE TIENDA Y CARRITO (JAVASCRIPT)
-       ===================================================================== -->
   <script>
-    // --- Datos de catálogo y configuración ---
     const productos = [
       {
         id: 1,
-        nombre: "Pistola de no Impacto Inalámbrica",
+        nombre: "Pistola de Impacto Inalámbrica",
         marca: "Bosch",
         precio: 420,
         descripcion: "Pistola de impacto 18V de alto torque con encastre hexagonal y luz LED.",
         imagenes: [
-          "./img/pistola-impacto-1.jpg",
-          "./img/pistola-impacto-2.jpg",
-          "./img/pistola-impacto-3.jpg",
-          "./img/pistola-impacto-4.jpg"
+          "https://alaska.pe/wp-content/uploads/2023/08/Pistola-de-impacto-GDX-180-LI-Bosch-1.jpg",
+          "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1271,10 +1181,10 @@
         precio: 390,
         descripcion: "Taladro percutor de velocidad variable y empuñadura ergonómica antideslizante.",
         imagenes: [
-          "./img/taladro-percutor-1.jpg",
-          "./img/taladro-2.jpg",
-          "./img/taladro-percutor-3.jpg",
-          "./img/taladro-percutor-4.jpg"
+          "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1284,10 +1194,10 @@
         precio: 48,
         descripcion: "Llave francesa en acero cromo vanadio con escala métrica grabada.",
         imagenes: [
-          "./img/llave-ajustable-1.jpg",
-          "./img/llave-ajustable-2.jpg",
-          "./img/llave-ajustable-3.jpg",
-          "./img/llave-ajustable-4.jpg"
+          "https://promart.vteximg.com.br/arquivos/ids/10738676-1000-1000/171506.jpg?v=639148862344200000",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1297,10 +1207,10 @@
         precio: 35,
         descripcion: "Alicate de corte y sujeción en acero al cromo con mango confort grip.",
         imagenes: [
-          "./img/alicate-universal-1.jpg",
-          "./img/alicate-universal-2.jpg",
-          "./img/alicate-universal-3.jpg",
-          "./img/alicate-universal-4.jpg"
+          "https://promart.vteximg.com.br/arquivos/ids/725105-1000-1000/133235.jpg?v=637484089782470000",
+          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1310,10 +1220,10 @@
         precio: 52,
         descripcion: "Cabeza forjada en acero templado y mango anti-vibración.",
         imagenes: [
-          "./img/martillo-carpintero-1.jpg",
-          "./img/martillo-carpintero-2.jpg",
-          "./img/martillo-carpintero-3.jpg",
-          "./img/martillo-carpintero-4.jpg"
+          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1323,10 +1233,10 @@
         precio: 310,
         descripcion: "Esmeril angular compacto de alto rendimiento para corte y desbaste de metal.",
         imagenes: [
-          "./img/amoladora-angular-1.jpg",
-          "./img/amoladora-angular-2.jpg",
-          "./img/amoladora-angular-3.jpg",
-          "./img/amoladora-angular-4.jpg"
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhSypdjSu4gan4-4BUQwpv2jrnySjq6FiDVNAr6SMLC3uYCJ320zDU_-Ec&s=10",
+          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1336,10 +1246,10 @@
         precio: 480,
         descripcion: "Set profesional de rachi y dados milimétricos/estándar en acero cromo vanadio.",
         imagenes: [
-          "./img/juego-rachi-1.jpg",
-          "./img/juego-rachi-2.jpg",
-          "./img/juego-rachi-3.jpg",
-          "./img/juego-rachi-4.jpg"
+          "https://http2.mlstatic.com/D_NQ_NP_783658-MPE116169508128_092026-O.webp",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70"
         ]
       },
       {
@@ -1349,35 +1259,15 @@
         precio: 540,
         descripcion: "Potente rotomartillo de 3 modos para perforación en concreto, acero y madera.",
         imagenes: [
-          "./img/rotomartillo-sds-1.jpg",
-          "./img/rotomartillo-sds-2.jpg",
-          "./img/rotomartillo-sds-3.jpg",
-          "./img/rotomartillo-sds-4.jpg"
-        ]
-      },
-      {
-        id: 9,
-        nombre: "codos de media",
-        marca: "Bosch",
-        precio: 30,
-        descripcion: "bonitos codos de media pulgada .",
-        imagenes: [
-          "./img/codos-media-1.jpg",
-          "./img/codos-media-2.jpg",
-          "./img/codos-media-3.jpg",
-          "./img/codos-media-4.jpg"
+          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?w=600&auto=format&fit=crop&q=70",
+          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&auto=format&fit=crop&q=70"
         ]
       }
     ];
 
     const TELEFONO_WHATSAPP = "51951963856";
-
-    const ESPECIFICACIONES_MODALIDAD = {
-      directa: "<strong>💵 Estás eligiendo la modalidad Compra directa:</strong><br>Pagas al precio publicado mediante <strong>Yape, Plin, transferencia bancaria o efectivo</strong> contra entrega o recojo.",
-      renove: "<strong>♻️ Estás eligiendo el Plan Renove:</strong><br>Puedes entregar <strong>fierros en desuso, herramientas malogradas y chachina / chatarra pesada</strong> como parte de tu pago.<span class='deal-spec-warning'>⚠️ Recuerda: No aceptamos cartón, papel, plástico, madera ni desmonte.</span>"
-    };
-
-    // --- Estado de la aplicación ---
     let carrito = [];
     let marcaActiva = "Todas";
     let modalidadTratoSeleccionada = "Opción 1: Compra directa (Efectivo / Yape / Plin)";
@@ -1385,7 +1275,11 @@
     let productoDetalleActualId = null;
     let indiceImagenModal = 0;
 
-    // --- Navegación entre vistas ---
+    const ESPECIFICACIONES_MODALIDAD = {
+      directa: "<strong>💵 Estás eligiendo la modalidad Compra directa:</strong><br>Pagas al precio publicado mediante <strong>Yape, Plin, transferencia bancaria o efectivo</strong> contra entrega o recojo.",
+      renove: "<strong>♻️ Estás eligiendo el Plan Renove:</strong><br>Puedes entregar <strong>fierros en desuso, herramientas malogradas y chachina / chatarra pesada</strong> como parte de tu pago.<span class='deal-spec-warning'>⚠️ Recuerda: No aceptamos cartón, papel, plástico, madera ni desmonte.</span>"
+    };
+
     function cambiarVista(vista) {
       const seccionCatalogo = document.getElementById("seccionCatalogo");
       const vistaQuienesSomos = document.getElementById("vistaQuienesSomos");
@@ -1408,7 +1302,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // --- Utilidades y notificaciones ---
+    function actualizarBannerModalidad() {
+      const banner = document.getElementById("dealSpecBanner");
+      if (!banner) return;
+      if (modalidadTratoSeleccionada.includes("Plan Renove")) {
+        banner.classList.add("renove-active");
+        banner.innerHTML = ESPECIFICACIONES_MODALIDAD.renove;
+      } else {
+        banner.classList.remove("renove-active");
+        banner.innerHTML = ESPECIFICACIONES_MODALIDAD.directa;
+      }
+    }
+
     function mezclarAlAzar(array) {
       const copia = [...array];
       for (let i = copia.length - 1; i > 0; i--) {
@@ -1423,12 +1328,9 @@
       document.getElementById("toast-msg").innerText = texto;
       toast.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2000);
+      toastTimeout = setTimeout(() => { toast.classList.remove("show"); }, 2000);
     }
 
-    // --- Filtros y renderizado del catálogo ---
     function seleccionarMarca(marca, btnElemento) {
       marcaActiva = marca;
       if (marca === "Todas") {
@@ -1443,60 +1345,19 @@
       }
     }
 
-    function renderizarProductos(lista) {
-      const contenedor = document.getElementById("catalogo");
-      contenedor.innerHTML = "";
-
-      if (lista.length === 0) {
-        contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #5c605e; padding: 2rem;">No se encontraron herramientas.</p>';
-        return;
-      }
-
-      lista.forEach(prod => {
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "card";
-        tarjeta.onclick = function () {
-          abrirDetalleProducto(prod.id);
-        };
-        tarjeta.innerHTML =
-          '<div class="card-gallery">' +
-            '<span class="brand-tag">' + prod.marca + "</span>" +
-            '<img id="img-' + prod.id + '" src="' + prod.imagenes[0] + '" alt="' + prod.nombre + '" onerror="this.src=\'https://via.placeholder.com/400x300/212221/FFFFFF?text=ME-TAL\'">' +
-          "</div>" +
-          '<div class="card-body">' +
-            '<h3 class="card-title">' + prod.nombre + "</h3>" +
-            '<p class="card-desc">' + prod.descripcion + "</p>" +
-            '<div class="price">S/ ' + prod.precio + "</div>" +
-          "</div>";
-        contenedor.appendChild(tarjeta);
-      });
+    function seleccionarModalidadTrato(valor, btnElemento) {
+      modalidadTratoSeleccionada = valor;
+      document.querySelectorAll(".deal-choice-btn").forEach(btn => btn.classList.remove("active"));
+      if (btnElemento) btnElemento.classList.add("active");
+      actualizarBannerModalidad();
     }
 
-    function filtrarProductos() {
-      const texto = document.getElementById("searchInput").value.toLowerCase().trim();
-      const metaStatus = document.getElementById("metaCatalogStatus");
-
-      let base = marcaActiva === "Todas"
-        ? mezclarAlAzar(productos)
-        : productos.filter(p => p.marca.toLowerCase() === marcaActiva.toLowerCase());
-
-      if (texto) {
-        base = base.filter(p =>
-          p.nombre.toLowerCase().includes(texto) ||
-          p.descripcion.toLowerCase().includes(texto) ||
-          p.marca.toLowerCase().includes(texto)
-        );
-      }
-
-      if (metaStatus) {
-        const etiquetaMarca = marcaActiva === "Todas" ? "Todas las herramientas (orden aleatorio)" : "Marca: " + marcaActiva;
-        metaStatus.setAttribute("content", etiquetaMarca + " - " + base.length + " productos");
-      }
-
-      renderizarProductos(base);
+    function abrirCarritoConPlanRenove() {
+      const btnRenove = document.getElementById("btnTratoRenove");
+      seleccionarModalidadTrato("Opción 2: Plan Renove (Parte de pago con metales en desuso)", btnRenove);
+      abrirCarrito();
     }
 
-    // --- Modal de detalle y galería ---
     function abrirDetalleProducto(id) {
       const prod = productos.find(p => p.id === id);
       if (!prod) return;
@@ -1544,7 +1405,7 @@
         img.src = src;
         img.alt = prod.nombre + " miniatura " + (i + 1);
         img.onerror = function () {
-          this.src = "https://via.placeholder.com/200x150/212221/FFFFFF?text=ME-TAL";
+          this.src = "https://via.placeholder.com/200x150/212221/FFFFFF?text=TORNER";
         };
         btn.appendChild(img);
         thumbsContainer.appendChild(btn);
@@ -1571,30 +1432,57 @@
       productoDetalleActualId = null;
     }
 
-    // --- Carrito, modalidad y envío por WhatsApp ---
-    function actualizarBannerModalidad() {
-      const banner = document.getElementById("dealSpecBanner");
-      if (!banner) return;
-      if (modalidadTratoSeleccionada.includes("Plan Renove")) {
-        banner.classList.add("renove-active");
-        banner.innerHTML = ESPECIFICACIONES_MODALIDAD.renove;
-      } else {
-        banner.classList.remove("renove-active");
-        banner.innerHTML = ESPECIFICACIONES_MODALIDAD.directa;
+    function renderizarProductos(lista) {
+      const contenedor = document.getElementById("catalogo");
+      contenedor.innerHTML = "";
+
+      if (lista.length === 0) {
+        contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #5c605e; padding: 2rem;">No se encontraron herramientas.</p>';
+        return;
       }
+
+      lista.forEach(prod => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "card";
+        tarjeta.onclick = function () {
+          abrirDetalleProducto(prod.id);
+        };
+        tarjeta.innerHTML =
+          '<div class="card-gallery">' +
+            '<span class="brand-tag">' + prod.marca + "</span>" +
+            '<img id="img-' + prod.id + '" src="' + prod.imagenes[0] + '" alt="' + prod.nombre + '" onerror="this.src=\'https://via.placeholder.com/400x300/212221/FFFFFF?text=TORNER\'">' +
+          "</div>" +
+          '<div class="card-body">' +
+            '<h3 class="card-title">' + prod.nombre + "</h3>" +
+            '<p class="card-desc">' + prod.descripcion + "</p>" +
+            '<div class="price">S/ ' + prod.precio + "</div>" +
+          "</div>";
+        contenedor.appendChild(tarjeta);
+      });
     }
 
-    function seleccionarModalidadTrato(valor, btnElemento) {
-      modalidadTratoSeleccionada = valor;
-      document.querySelectorAll(".deal-choice-btn").forEach(btn => btn.classList.remove("active"));
-      if (btnElemento) btnElemento.classList.add("active");
-      actualizarBannerModalidad();
-    }
+    function filtrarProductos() {
+      const texto = document.getElementById("searchInput").value.toLowerCase().trim();
+      const metaStatus = document.getElementById("metaCatalogStatus");
 
-    function abrirCarritoConPlanRenove() {
-      const btnRenove = document.getElementById("btnTratoRenove");
-      seleccionarModalidadTrato("Opción 2: Plan Renove (Parte de pago con metales en desuso)", btnRenove);
-      abrirCarrito();
+      let base = marcaActiva === "Todas"
+        ? mezclarAlAzar(productos)
+        : productos.filter(p => p.marca.toLowerCase() === marcaActiva.toLowerCase());
+
+      if (texto) {
+        base = base.filter(p =>
+          p.nombre.toLowerCase().includes(texto) ||
+          p.descripcion.toLowerCase().includes(texto) ||
+          p.marca.toLowerCase().includes(texto)
+        );
+      }
+
+      if (metaStatus) {
+        const etiquetaMarca = marcaActiva === "Todas" ? "Todas las herramientas (orden aleatorio)" : "Marca: " + marcaActiva;
+        metaStatus.setAttribute("content", etiquetaMarca + " - " + base.length + " productos");
+      }
+
+      renderizarProductos(base);
     }
 
     function agregarCantidadAlCarrito(id, cantidadAgregar) {
@@ -1680,7 +1568,7 @@
         return;
       }
 
-      let mensaje = "Hola *ME-TAL* 🔧, quiero realizar el siguiente pedido:\n\n";
+      let mensaje = "Hola *TORNER* 🔧, quiero realizar el siguiente pedido:\n\n";
       let total = 0;
 
       carrito.forEach((item) => {
@@ -1695,10 +1583,8 @@
       window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje), "_blank");
     }
 
-    // --- Inicialización ---
     actualizarBannerModalidad();
     filtrarProductos();
   </script>
 </body>
 </html>
-
